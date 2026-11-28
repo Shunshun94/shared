@@ -444,4 +444,4 @@ if(location.search.includes('mode=blanksheet')) {
     document.getElementsByName('money')[0].value = 'auto';
     document.getElementsByName('deposit')[0].value = 'auto';
 }
-document.getElementById('items').getElementsByTagName('h2')[0].appendChild(io.github.shunshun94.trpg.ytsheet.QuickInsertion.generateCommonItemSelector())
+document.getElementById('items').children[0].after(io.github.shunshun94.trpg.ytsheet.QuickInsertion.generateCommonItemSelector())
