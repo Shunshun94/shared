@@ -176,6 +176,17 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.VALIDATION_LIST = [
     }, {
         level: 'error',
         when: {
+            'lvWit': 1
+        },
+        expect: {
+            'items': {includes: '呪法具'},
+        },
+        //TODO 白き神域ニーフェルギの略称は『FSN』でいいのかは要確認だが The Forgotten Sanctuary of Niflgi なので一旦これで（26/11/28）
+        ifNot: 'ウィッチ技能による魔法を行使するには呪法具を所持している必要があります。また武器や盾を呪法具に加工することはできません（『FSN』25頁）',
+        label: 'witchRequiresCursedMagicItem'
+    }, {
+        level: 'error',
+        when: {
             'weapon\\dCategory': { equal: ['ボウ', 'クロスボウ'] }
         },
         expect: {            
@@ -206,7 +217,8 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.VALIDATION_LIST = [
             'and': {
                 'or': {
                     'lvGra': { isEnoughLevel: true },
-                    'lvBat': { isEnoughLevel: true }
+                    'lvBat': { isEnoughLevel: true },
+                    'lvVit': { isEnoughLevel: true }
                 },
                 "armour\\d+Category": { equal: ['盾', '金属鎧'] }
             }
@@ -225,7 +237,7 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.VALIDATION_LIST = [
                 }
             }
         },
-        ifNot: 'グラップラー・バトルダンサーは装備できる防具に制限があります（『1』168, 169頁, 『BM』6頁）',
+        ifNot: 'グラップラー・バトルダンサー・ヴァイタルスミスは装備できる防具に制限があります（『1』168, 169頁, 『BM』6頁, 『FSN』20頁）',
         label: 'grapplerUnableToHaveshield'
     }, {
         level: 'error',
@@ -293,14 +305,15 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.VALIDATION_LIST = [
                     'lvDru': 1,
                     'lvDem': 1,
                     'lvAby': 1,
-                    'lvBib': 1
+                    'lvBib': 1,
+                    'lvWit': 1
                 }
             }
         },
         expect: {
             'race': { includes: 'ナイトメア' }
         },
-        ifNot: '金属鎧を着ている場合にソーサラー、コンジャラー、フェアリーテイマー、ドルイド、デーモンルーラー、アビスゲイザー、ビブリオマンサーの各技能による魔法を行使するとペナルティ修正を受けます',
+        ifNot: '金属鎧を着ている場合にソーサラー、コンジャラー、フェアリーテイマー、ドルイド、デーモンルーラー、アビスゲイザー、ビブリオマンサー、ウィッチの各技能による魔法を行使するとペナルティ修正を受けます',
         label: 'metalArmorLimitatesMagics'
     }, {
         level: 'warn',
@@ -317,14 +330,15 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.VALIDATION_LIST = [
                     'lvSor': 1,
                     'lvCon': 1,
                     'lvDem': 1,
-                    'lvBib': 1
+                    'lvBib': 1,
+                    'lvWit': 1
                 }
             }
         },
         expect: {
             'race': { includes: 'ナイトメア' }
         },
-        ifNot: '必要筋力が10以上の非金属鎧を着ている場合にソーサラー、コンジャラー、デーモンルーラーまたはビブリオマンサーの各技能による魔法を行使するとペナルティ修正を受けます',
+        ifNot: '必要筋力が10以上の非金属鎧を着ている場合にソーサラー、コンジャラー、デーモンルーラー、ビブリオマンサーまたはウィッチの各技能による魔法を行使するとペナルティ修正を受けます',
         label: 'heavyArmorLimitatesMagics'
     }, {
         level: 'warn',

@@ -846,6 +846,19 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.VALIDATION_TEST_LIST = {
             'expect': true
         }
     ],
+    'witchRequiresCursedMagicItem': [
+        {
+            'testName': 'ウィッチで呪法具を持っていない場合',
+            'lvWit': '1',
+            'items': '冒険者セット',
+            'expect': false
+        }, {
+            'testName': 'ウィッチで呪法具を持っている場合',
+            'lvWit': '1',
+            'items': '呪法具',
+            'expect': true
+        }
+    ],
     'bibliomancerRequiresBook': [
         {
             'testName': 'ビブリオマンサーで魔導書を持っていない場合',
@@ -1007,6 +1020,16 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.VALIDATION_TEST_LIST = {
             'testName': 'バトルダンサーで盾を装備している場合',
             'level': "3",
             'lvBat': '3',
+            "armour1Category": '非金属鎧',
+            "armour1Name": 'クロースアーマー',
+            "armour2Category": '盾',
+            "armour2Name": 'バックラー',
+            "armourNum": '2',
+            'expect': false
+        }, {
+            'testName': 'ヴァイタルスミスで盾を装備している場合',
+            'level': "3",
+            'lvVit': '3',
             "armour1Category": '非金属鎧',
             "armour1Name": 'クロースアーマー',
             "armour2Category": '盾',
