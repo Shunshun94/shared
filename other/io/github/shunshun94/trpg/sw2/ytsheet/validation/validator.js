@@ -10,6 +10,13 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.isMatch = (json, conditions) =>
     if( conditions === 'always' ) { return true; }
     const list = conditions.or || conditions;
     for(var key in list) {
+        if( key === 'not') {
+            if( io.github.shunshun94.trpg.sw2.ytsheet.validation.isMatch(json, list[key]) ) {
+                return false;
+            } else {
+                return true;
+            }
+        }
         if( key === 'and') {
             let result = true;
             for(var keyInAnd in list[key]) {

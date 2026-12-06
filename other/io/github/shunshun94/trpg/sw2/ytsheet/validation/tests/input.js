@@ -203,6 +203,49 @@ io.github.shunshun94.trpg.sw2.ytsheet.validation.FUNCTIONS_TEST_LIST = [
         },
         expect: true
     }, {
+        testName: 'lvSor がないなら OK な場合（実際にない）',
+        lvCon: "1",
+        conditions: {
+            not: {
+                lvSor: 1
+            }
+        },
+        expect: true
+    }, {
+        testName: 'lvSor がないなら OK な場合（実際にはある）',
+        lvSor: "4",
+        conditions: {
+            not: {
+                lvSor: 1
+            }
+        },
+        expect: false
+    }, {
+        testName: 'lvSor がないかつ lvCon があるなら OK な場合（実際には両方がある）',
+        lvCon: "7",
+        lvSor: "8",
+        conditions: {
+            and: {
+                not: {
+                    lvSor: 1
+                },
+                lvCon: 1
+            }
+        },
+        expect: false
+    }, {
+        testName: 'lvSor がないかつ lvCon があるなら OK な場合（実際にそうなっている）',
+        lvCon: "7",
+        conditions: {
+            and: {
+                not: {
+                    lvSor: 1
+                },
+                lvCon: 1
+            }
+        },
+        expect: true
+    }, {
         testName: 'lv.* があり lvSor がある場合',
         lvSor: "4",
         conditions: {
