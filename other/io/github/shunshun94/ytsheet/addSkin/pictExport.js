@@ -5,7 +5,7 @@ io.github.shunshun94.ytsheet = io.github.shunshun94.ytsheet || {};
 io.github.shunshun94.ytsheet.addSkin = io.github.shunshun94.ytsheet.addSkin || {};
 io.github.shunshun94.ytsheet.addSkin.exportPicture = {};
 io.github.shunshun94.ytsheet.addSkin.exportPicture.waterMarkId = 'exportPictureWaterMark';
-io.github.shunshun94.ytsheet.addSkin.exportPicture.isActive = (generateType === 'SwordWorld2Enemy') && io.github.shunshun94.ytsheet.addSkin.userId && html2canvas;
+io.github.shunshun94.ytsheet.addSkin.exportPicture.isActive = (generateType === 'SwordWorld2Enemy') && html2canvas;
 
 /**
  * 画像出力機能のために透かしを挿入します
@@ -21,6 +21,11 @@ io.github.shunshun94.ytsheet.addSkin.exportPicture.initialize = () => {
 io.github.shunshun94.ytsheet.addSkin.exportPicture.export = (_) => {
     if(! io.github.shunshun94.ytsheet.addSkin.exportPicture.isActive) {
         alert('この機能は利用できません。必要なライブラリがインポートされていないか、魔物データ以外のシートを参照しています。フォースリロードして解決しなければ管理者に問い合わせてください');
+        return;
+    }
+    if(! io.github.shunshun94.ytsheet.addSkin.userId) {
+        // 透かしを入れる関係でログインしていないと利用できない
+        alert('この機能を利用するにはゆとシートにログインしている必要があります');
         return;
     }
     Array.from(document.getElementsByClassName('screen-shot-remove')).forEach((e)=>{ e.style.display = 'none'; });
